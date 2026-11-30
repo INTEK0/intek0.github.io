@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tech Hesabat</title>
+<style>
+:root{--bg:#e9eef7;--card:#fff;--text:#111827;--muted:#6b7280;--brand:#2563eb;--line:#dde3ee;--field:#eef1f6;--ok:#15803d;--okbg:#d6f5e3;--warn:#b45309;--warnbg:#fde8c8;--info:#1d4ed8;--infobg:#dbe7ff;--grey:#4b5563;--greybg:#e5e7eb}
+:root[data-theme=dark]{--bg:#0e1420;--card:#172033;--text:#e6ebf5;--muted:#93a0b7;--brand:#4f8cff;--line:#26324a;--field:#1d2840;--ok:#4ade80;--okbg:#14391f;--warn:#fbbf24;--warnbg:#3d2c0c;--info:#93b4ff;--infobg:#1c2c57;--grey:#cbd5e1;--greybg:#2a3550}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1420;--card:#172033;--text:#e6ebf5;--muted:#93a0b7;--brand:#4f8cff;--line:#26324a;--field:#1d2840;--ok:#4ade80;--okbg:#14391f;--warn:#fbbf24;--warnbg:#3d2c0c;--info:#93b4ff;--infobg:#1c2c57;--grey:#cbd5e1;--greybg:#2a3550}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--brand)}
+/* Login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.lbox{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px;box-shadow:0 20px 50px rgba(37,99,235,.12)}
+.logo{color:var(--brand);width:190px;display:block;margin:0 0 26px}
+h2{font-size:30px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.seg{display:flex;background:var(--field);border-radius:14px;padding:4px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:11px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.l{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:6px;text-transform:uppercase}
+.inp{position:relative;margin-bottom:16px}
+.inp input{width:100%;padding:15px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--text);font-size:16px}
+.inp input:focus{outline:0;border-color:var(--brand);background:var(--card)}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;padding:10px}
+.fgt{text-align:right;margin:-4px 0 16px}
+.err{color:#dc2626;min-height:1.2em;margin:0 0 10px;font-size:14px}
+.pbtn{width:100%;padding:16px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.pbtn:disabled{opacity:.6}
+.demo{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--brand);font-weight:600}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
+.tbtn{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px}
+/* App */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 12px;font-size:18px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{flex:none;border:0;background:transparent;padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tabs button.on{background:var(--bg);color:var(--brand)}
+.tool{display:flex;gap:8px;margin-bottom:8px}
+.tool input,.fp select{flex:1;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:16px}
+.fp{margin-bottom:8px}
+.count{color:var(--muted);margin:4px 2px 8px}.count b{color:var(--text)}
+.inv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.r1{display:flex;align-items:center;gap:10px}
+.dt{flex:none;width:44px;border-radius:9px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--card)}
+.dt b{display:block;background:var(--brand);color:#fff;font-size:10px;padding:1px 0}
+.dt span{display:block;font-weight:800;font-size:17px;line-height:1.3}
+.no{flex:1;min-width:0}
+.no strong{color:var(--brand);display:block;overflow-wrap:anywhere}
+.no small,.sm{color:var(--muted);font-size:12.5px}
+.tot{font-weight:800;font-size:16px;white-space:nowrap}
+.cu{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
+.av{flex:none;width:30px;height:30px;border-radius:9px;color:#fff;font-weight:700;display:grid;place-items:center}
+.cu div{min-width:0;font-weight:600;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--greybg);color:var(--grey)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.info{background:var(--infobg);color:var(--info)}
+.more{margin-top:8px;font-size:12.5px;color:var(--brand)}
+.det{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13.5px}
+.kv span:first-child{color:var(--muted)}.kv span:last-child{text-align:right;overflow-wrap:anywhere;font-weight:600}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pager{display:flex;gap:6px}
+.pager button{min-width:38px;height:38px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:700}
+.pager button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.pager button:disabled{opacity:.4}
+.center{text-align:center;color:var(--muted);padding:28px 8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:290px;max-width:85vw;background:var(--card);z-index:10;transform:translateX(-100%);transition:transform .2s;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .logo{width:150px;margin:0 0 16px 8px}
+.mi{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:12px;font-weight:600}
+.mi.sub2{padding-left:28px;font-weight:500;color:var(--muted)}
+.mi.on{background:var(--infobg);color:var(--brand)}
+.sp{flex:1}
+
+/* İdarə paneli */
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.co{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 6px 8px}
+.co small{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.seg2{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg2 button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:600;color:var(--muted)}
+.seg2 button.on{background:var(--infobg);color:var(--brand)}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.dhead h2{font-size:20px;margin:0}
+.att,.m{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ah{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ah b{flex:1}
+.ai,.mc{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:17px}
+.al{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.al:last-child{margin-bottom:0}
+.at{flex:1;min-width:0}.at b{display:block;font-size:14px}.at small{color:var(--muted);font-size:12px}
+.bd{min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.bd.ok{background:var(--okbg);color:var(--ok)}.bd.info{background:var(--infobg);color:var(--info)}.bd.warn{background:var(--warnbg);color:var(--warn)}.bd.bad{background:#fde2e2;color:#dc2626}
+.m{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 55%),var(--card)}
+.mh{display:flex;align-items:center;gap:10px}.mt{flex:1;font-weight:700}
+.mc{background:var(--ac)}
+.mv{font-size:28px;font-weight:800;margin:8px 0 6px;overflow-wrap:anywhere}.mv small{font-size:13px;color:var(--muted);font-weight:700}
+.mr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mr span{color:var(--muted)}.mr small{color:var(--muted);font-size:11px}
+.ch{color:var(--ac);margin:8px 0}
+.mf{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.pct{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}.pct.neg{background:#fde2e2;color:#dc2626}.pct.pos{background:var(--okbg);color:var(--ok)}
+.me{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.me small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<main id="login" class="hidden">
+  <button class="tbtn" data-theme-btn aria-label="Mövzu"></button>
+  <div class="lbox">
+    <svg class="logo" viewBox="0 0 230 64" aria-label="Tech Hesabat"><rect x="2" y="2" width="56" height="60" rx="11" fill="currentColor"/><path d="M19 15v34M41 15v34M19 32h22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><text x="68" y="29" font-size="25" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">TECH</text><text x="68" y="56" font-size="25" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">HESABAT</text></svg>
+    <h2>Daxil ol</h2>
+    <p class="sub">Hesabınız yoxdur? <a id="regLink" target="_blank" rel="noopener">Hesab yarat</a></p>
+    <div class="seg"><button class="on" data-mode="user">İstifadəçi adı ilə</button><button data-mode="phone">Mobil nömrə ilə</button></div>
+    <label class="l" id="idLbl" for="u">İstifadəçi adı</label>
+    <div class="inp"><input id="u" placeholder="İstifadəçi adı" autocomplete="username" autocapitalize="none"></div>
+    <label class="l" for="p">Şifrə</label>
+    <div class="inp"><input id="p" type="password" placeholder="Şifrə" autocomplete="current-password"><button class="eye" id="eye" type="button" aria-label="Göstər">👁</button></div>
+    <p class="fgt"><a id="fgtLink" target="_blank" rel="noopener">Şifrəni unutdun?</a></p>
+    <p class="err" id="loginErr"></p>
+    <button class="pbtn" id="loginBtn">Daxil ol</button>
+    <button class="demo" id="demoBtn">Demo rejim (test məlumatları)</button>
+    <div class="trust"><span>🛡 Təhlükəsiz giriş</span><span>🔒 Şifrələnmiş məlumat</span><span>🎧 Dəstək xidməti</span></div>
+  </div>
+</main>
+
+<div id="app" class="hidden">
+  <header class="bar"><button class="ib" id="menuBtn" aria-label="Menyu">☰</button><h1 id="title"></h1></header>
+  <div class="wrap" id="view"></div>
+  <div class="ov hidden" id="ov"></div>
+  <nav id="drawer"></nav>
+</div>
+
+<script>
+// ============ KONFİQURASİYA: öz API-nizə uyğunlaşdırın ============
+const CONFIG = {
+  baseUrl: 'https://account-v2.htech.az',
+  loginPath: '/api/auth/login',        // POST {username|phone, password} -> {accessToken}
+  invoicesPath: '/api/invoices/sent',  // GET ?page=&pageSize=&search=&status= -> {items:[...], total:N} və ya [...]
+  dashboardPath: '/api/dashboard',     // GET -> JSON; formatı dəyişirsə mapDashboard() funksiyasını düzəldin
+  pageSize: 8,
+  // Sol: tətbiqdəki ad, sağ: sizin API-dəki JSON açarı
+  fields: {number:'number', series:'series', date:'date', received:'received', delivered:'delivered',
+    type:'type', customer:'customer', voen:'voen', vatBase:'vatBase', vat:'vat', roadTax:'roadTax',
+    total:'total', note:'note', status:'status', createdAt:'createdAt',
+    warehouseStatus:'warehouseStatus', returnedInvoice:'returnedInvoice'}
+};
+// ==================================================================
+
+const $ = id => document.getElementById(id);
+const h = (t, a = {}, ...c) => {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...c.flat().filter(x => x != null && x !== false));
+  return e;
+};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  del: k => { try { localStorage.removeItem(k); } catch {} }
+};
+let token = store.get('token'), demo = store.get('demo') === '1', mode = 'user';
+
+const MONTHS = ['YAN','FEV','MAR','APR','MAY','İYN','İYL','AVQ','SEN','OKT','NOY','DEK'];
+const DAYS = ['Bazar','B. ertəsi','Ç. axşamı','Çərşənbə','C. axşamı','Cümə','Şənbə'];
+const money = n => { const [a, b] = (+n || 0).toFixed(2).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + b; };
+const parseD = s => { const d = new Date(s); return isNaN(d) ? null : d; };
+const fmtDate = s => { const d = parseD(s); return d ? String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear() : '—'; };
+const yes = v => v === true || v === 1 || ['bəli','beli','true','yes','1'].includes(String(v).toLowerCase());
+
+// ---------- Mövzu ----------
+function applyTheme() {
+  const t = store.get('theme') || 'auto', r = document.documentElement;
+  t === 'auto' ? r.removeAttribute('data-theme') : r.setAttribute('data-theme', t);
+  document.querySelectorAll('[data-theme-btn]').forEach(b => b.textContent = {auto:'🖥', light:'☀️', dark:'🌙'}[t]);
+}
+function cycleTheme() {
+  const o = ['auto','light','dark'], t = store.get('theme') || 'auto';
+  store.set('theme', o[(o.indexOf(t) + 1) % 3]); applyTheme();
+}
+
+// ---------- Demo məlumatlar (ekran görüntüsündəki nümunələr) ----------
+const AVANS = 'Alınmış avans ödənişləri barədə elektron qaimə-faktura';
+const MAL = 'Malların, işlərin və xidmətlərin təqdim edilməsi barədə elektron qaimə-faktura';
+const BIL = '"YENİ BİLGƏH OTELİ" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT';
+const SYS = 'Sistem tərəfindən təsdiqlənmiş';
+const mk = (n, d, rc, ty, cu, vo, vb, vt, tt, nt, st, wh) => ({number:n, series:n, date:d, received:rc, delivered:rc, type:ty,
+  customer:cu, voen:vo, vatBase:vb, vat:vt, roadTax:0, total:tt, note:nt, status:st, createdAt:'2026-11-30T12:00:00', warehouseStatus:wh||'', returnedInvoice:''});
+const BASE = [
+  mk('AA261112045301','2026-11-24T12:00:00',false,AVANS,BIL,'1803578771',78567.02,14142.06,92709.08,'Müqavilə nömrəsi PD-1530/26 müqavilə tarixi 2026','Təsdiq gözləyir'),
+  mk('AA261111093795','2026-11-12T12:00:00',false,AVANS,'"PMD GROUP" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT','1701459191',1295526.76,233194.82,1528721.58,'Müqavilə nömrəsi PMD-158/26 müqavilə tarixi 2026','Təsdiqlənmiş'),
+  mk('MT261012568771','2026-10-29T12:00:00',false,MAL,BIL,'1803578771',193819.87,34887.58,228707.45,'Müqavilə nömrəsi PD-1131/26. 31.03.2026 tarixli',SYS),
+  mk('MT260910757679','2026-09-09T12:00:00',true,MAL,BIL,'1803578771',446579.41,80384.29,526963.70,'Müqavilə nömrəsi PD-1131/26. 31.03.2026 tarixli',SYS,'Yeni'),
+  mk('MT260812421505','2026-08-27T12:00:00',false,MAL,'"BOUTIQUE HOTELS COMPANY" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT','1701839411',49455.00,8901.90,58356.90,'1514/2025 müqaviləyə əsasən avans qaiməsi',SYS),
+  mk('MT260711809086','2026-07-20T12:00:00',false,MAL,BIL,'1803578771',255956.87,46072.24,302029.11,'Müqavilə nömrəsi PD-1131/26. 31.03.2026 tarixli',SYS),
+  mk('MT260711327519','2026-07-14T12:00:00',false,MAL,'"YENİ ABŞERON OTELİ" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT','1700992161',57505.53,10351.00,67856.52,'Müqavilə no PD-1147/26 tarixi 13.04.2026',SYS)
+];
+const DEMO = [...BASE, ...BASE.map((r, i) => ({...r, number:r.number.replace(/\d{3}$/, '00' + i), series:r.number.replace(/\d{3}$/, '00' + i),
+  date:new Date(new Date(r.date).getTime() - 60 * 864e5).toISOString(), vatBase:Math.round(r.vatBase*0.8*100)/100,
+  vat:Math.round(r.vat*0.8*100)/100, total:Math.round(r.total*0.8*100)/100}))];
+
+function demoApi(q) {
+  const s = (q.search || '').toLowerCase();
+  const list = DEMO.filter(r => (!q.status || r.status === q.status) &&
+    (!s || [r.number, r.customer, r.voen, r.note].join(' ').toLowerCase().includes(s)));
+  return {items: list.slice((q.page - 1) * q.pageSize, q.page * q.pageSize), total: list.length};
+}
+
+// ---------- API ----------
+async function api(path, query = {}) {
+  if (demo) { await new Promise(r => setTimeout(r, 300)); return path === CONFIG.dashboardPath ? DASH_DEMO : demoApi(query); }
+  const url = new URL(CONFIG.baseUrl + path);
+  Object.entries(query).forEach(([k, v]) => { if (v !== '' && v != null) url.searchParams.set(k, v); });
+  let res;
+  try { res = await fetch(url, {headers: {Accept:'application/json', Authorization:'Bearer ' + token}}); }
+  catch { throw new Error('Serverə qoşulmaq mümkün olmadı (internet və ya CORS icazəsi yoxlanmalıdır).'); }
+  if (res.status === 401) { logout(); throw new Error('Sessiya bitib, yenidən daxil olun'); }
+  if (!res.ok) throw new Error('Server xətası (' + res.status + ')');
+  return res.json();
+}
+const norm = raw => { const o = {}; for (const k in CONFIG.fields) o[k] = raw[CONFIG.fields[k]]; return o; };
+
+// ---------- Login ----------
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  const phone = m === 'phone';
+  $('idLbl').textContent = phone ? 'Mobil nömrə' : 'İstifadəçi adı';
+  $('u').placeholder = phone ? '+994 50 000 00 00' : 'İstifadəçi adı';
+  $('u').type = phone ? 'tel' : 'text'; $('u').value = '';
+}
+async function login() {
+  const id = $('u').value.trim(), password = $('p').value;
+  $('loginErr').textContent = '';
+  if (!id || !password) { $('loginErr').textContent = 'Məlumatları tam daxil edin'; return; }
+  $('loginBtn').disabled = true;
+  try {
+    let res;
+    try {
+      res = await fetch(CONFIG.baseUrl + CONFIG.loginPath, {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(mode === 'phone' ? {phone:id, password} : {username:id, password})});
+    } catch { throw new Error('Serverə qoşulmaq mümkün olmadı (internet və ya CORS icazəsi yoxlanmalıdır).'); }
+    if (res.status === 400 || res.status === 401) throw new Error('İstifadəçi adı/nömrə və ya şifrə yanlışdır');
+    if (!res.ok) throw new Error('Server xətası (' + res.status + ')');
+    const data = await res.json();
+    if (!data.accessToken) throw new Error('Serverdən token alınmadı');
+    token = data.accessToken; demo = false; store.set('token', token); store.del('demo');
+    startApp();
+  } catch (e) { $('loginErr').textContent = e.message; }
+  finally { $('loginBtn').disabled = false; }
+}
+function logout() {
+  token = null; demo = false; store.del('token'); store.del('demo');
+  $('p').value = ''; closeDrawer();
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden');
+}
+
+// ---------- Menyu ----------
+const MENU = [['Alış sənədləri'], ['Satış sənədləri', ['Göndərilən qaimələr','Gömrük ixrac','Ht. Pos Satışları']],
+  ['Təsdiqləmələr'], ['Maliyyə'], ['Əsas vəsaitlər'], ['Anbar'], ['Hesabatlar'], ['Müqavilələr'], ['Siyahılar']];
+let cur = 'İdarə paneli';
+function buildDrawer() {
+  const d = $('drawer'); d.replaceChildren(
+    h('div', {class:'logo-wrap'}, $('login').querySelector('.logo').cloneNode(true)),
+    ME.name && h('div', {class:'me'}, h('div', {class:'av', style:'background:var(--brand)'}, ME.name.slice(0, 2)), h('div', {}, h('b', {}, ME.name), h('small', {}, ME.role || ''))),
+    h('button', {class:'mi' + (cur === 'İdarə paneli' ? ' on' : ''), onclick:() => open('İdarə paneli')}, '📊 İdarə paneli'),
+    ...MENU.flatMap(([t, subs]) => [
+      h('button', {class:'mi' + (cur === t ? ' on' : ''), onclick:() => open(t)}, t + (subs ? ' ▾' : '')),
+      ...(subs || []).map(s => h('button', {class:'mi sub2' + (cur === s ? ' on' : ''), onclick:() => open(s)}, s))]),
+    h('div', {class:'sp'}),
+    h('button', {class:'mi', 'data-theme-btn':'', onclick:cycleTheme}),
+    h('button', {class:'mi', onclick:logout}, '↩ Çıxış'));
+  applyTheme();
+}
+function openDrawer() { buildDrawer(); $('drawer').classList.add('open'); $('ov').classList.remove('hidden'); }
+function closeDrawer() { $('drawer').classList.remove('open'); $('ov').classList.add('hidden'); }
+function open(name) {
+  closeDrawer(); cur = name; $('title').textContent = name;
+  name === 'İdarə paneli' ? buildDashboard() : name === 'Göndərilən qaimələr' ? buildInvoices() : $('view').replaceChildren(soon(name));
+}
+const soon = n => h('div', {class:'center'}, '“' + n + '” bölməsi növbəti mərhələdə əlavə olunacaq.');
+
+// ---------- Qaimələr ----------
+const S = {page:1, size:CONFIG.pageSize, total:null, items:[], q:'', status:'', loading:false, err:''};
+const TABS = ['Göndərilən qaimələr','Göndərilən qaimələr ödənişlə','Göndərilən qaimələr detallı','Satışın qaytarılması'];
+const STATUSES = ['Təsdiq gözləyir','Təsdiqlənmiş','Sistem tərəfindən təsdiqlənmiş'];
+const AVC = ['#84cc16','#db2777','#0ea5e9','#22c55e','#f59e0b','#8b5cf6'];
+const statusCls = s => { s = String(s || '').toLowerCase(); return s.includes('gözləyir') ? 'warn' : s.includes('sistem') ? 'info' : s.includes('təsdiqlənmiş') ? 'ok' : ''; };
+const kv = (k, v) => h('div', {class:'kv'}, h('span', {}, k), h('span', {}, v == null || v === '' ? '—' : v));
+
+function buildInvoices(tab = 0) {
+  const v = $('view'); v.replaceChildren();
+  v.append(h('div', {class:'tabs'}, TABS.map((t, i) => h('button', {class:i === tab ? 'on' : '', onclick:() => buildInvoices(i)}, t))));
+  if (tab !== 0) { v.append(soon(TABS[tab])); return; }
+  const fp = h('div', {class:'fp' + (S.status ? '' : ' hidden')}, h('select', {onchange:e => { S.status = e.target.value; S.page = 1; load(); }},
+    h('option', {value:''}, 'Bütün statuslar'), STATUSES.map(s => h('option', {value:s, selected:S.status === s}, s))));
+  let t;
+  v.append(h('div', {class:'tool'},
+    h('input', {type:'search', placeholder:'Axtar: nömrə, müştəri, VÖEN…', value:S.q, oninput:e => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value.trim(); S.page = 1; load(); }, 400); }}),
+    h('button', {class:'ib', 'aria-label':'Filtr', onclick:() => fp.classList.toggle('hidden')}, '⚲')),
+    fp, h('div', {id:'count', class:'count'}), h('div', {id:'listBox'}), h('div', {id:'foot', class:'foot'}));
+  load();
+}
+
+function card(r) {
+  const d = parseD(r.date), name = String(r.customer || ''), letter = (name.replace(/^[^\p{L}\p{N}]+/u, '')[0] || '?').toUpperCase();
+  const det = h('div', {class:'det hidden'}, kv('Sənədin seriyası', r.series), kv('Qaimə növü', r.type), kv('ƏDV-yə cəlb edilən', money(r.vatBase)),
+    kv('ƏDV məbləği', money(r.vat)), kv('Ümumi yol vergisi', money(r.roadTax)), kv('Qeyd', r.note), kv('Yaranma tarixi', fmtDate(r.createdAt)),
+    kv('Anbar yoxlanma statusu', r.warehouseStatus), kv('Qaytarılmış qaimə', r.returnedInvoice));
+  const more = h('div', {class:'more'}, 'Ətraflı ▾');
+  return h('article', {class:'inv', onclick:() => { det.classList.toggle('hidden'); more.textContent = det.classList.contains('hidden') ? 'Ətraflı ▾' : 'Bağla ▴'; }},
+    h('div', {class:'r1'},
+      d && h('div', {class:'dt'}, h('b', {}, MONTHS[d.getMonth()]), h('span', {}, d.getDate())),
+      h('div', {class:'no'}, h('strong', {}, r.number || '—'), h('small', {}, fmtDate(r.date) + (d ? ' · ' + DAYS[d.getDay()] : ''))),
+      h('div', {class:'tot'}, money(r.total))),
+    h('div', {class:'cu'}, h('div', {class:'av', style:'background:' + AVC[letter.charCodeAt(0) % AVC.length]}, letter),
+      h('div', {}, name || '—', h('div', {class:'sm'}, 'VÖEN: ' + (r.voen || '—')))),
+    h('div', {class:'sm'}, r.type),
+    h('div', {class:'chips'}, r.status && h('span', {class:'chip ' + statusCls(r.status)}, r.status),
+      h('span', {class:'chip' + (yes(r.received) ? ' ok' : '')}, 'Təhvil alınması: ' + (yes(r.received) ? 'Bəli' : 'Xeyr')),
+      h('span', {class:'chip' + (yes(r.delivered) ? ' ok' : '')}, 'Təhvil verilməsi: ' + (yes(r.delivered) ? 'Bəli' : 'Xeyr'))),
+    more, det);
+}
+
+function renderList() {
+  const box = $('listBox'), f = $('foot'), c = $('count');
+  if (!box) return;
+  box.replaceChildren(); f.replaceChildren(); c.replaceChildren();
+  if (S.loading) { box.append(h('div', {class:'center'}, 'Yüklənir…')); return; }
+  if (S.err) { box.append(h('div', {class:'center'}, S.err)); return; }
+  if (!S.items.length) { box.append(h('div', {class:'center'}, 'Qaimə tapılmadı')); return; }
+  if (S.total != null) c.append('Say: ', h('b', {}, S.total));
+  S.items.forEach(r => box.append(card(r)));
+  const from = (S.page - 1) * S.size + 1, to = from + S.items.length - 1;
+  const pages = S.total != null ? Math.ceil(S.total / S.size) : null;
+  f.append(h('span', {class:'chip'}, S.total != null ? from + '–' + to + ' / ' + S.total + ' qeyd' : from + '–' + to));
+  const pg = h('div', {class:'pager'}, h('button', {disabled:S.page <= 1, onclick:() => go(S.page - 1)}, '‹'));
+  if (pages) {
+    const a = Math.max(1, Math.min(S.page - 2, pages - 4)), b = Math.min(pages, a + 4);
+    for (let p = a; p <= b; p++) pg.append(h('button', {class:p === S.page ? 'on' : '', onclick:() => go(p)}, p));
+  } else pg.append(h('button', {class:'on'}, S.page));
+  const next = pages ? S.page < pages : S.items.length === S.size;
+  pg.append(h('button', {disabled:!next, onclick:() => go(S.page + 1)}, '›'));
+  f.append(pg);
+}
+function go(p) { S.page = p; load(); window.scrollTo({top:0}); }
+
+async function load() {
+  S.loading = true; S.err = ''; renderList();
+  try {
+    const d = await api(CONFIG.invoicesPath, {page:S.page, pageSize:S.size, search:S.q, status:S.status});
+    const raw = Array.isArray(d) ? d : (d.items || d.data || []);
+    S.items = raw.map(norm);
+    S.total = Array.isArray(d) ? null : (d.total ?? d.totalCount ?? null);
+  } catch (e) { S.err = e.message; S.items = []; }
+  S.loading = false; renderList();
+}
+
+// ---------- İdarə paneli ----------
+let ME = {};
+const MS = ['Yan','Fev','Mar','Apr','May','İyn','İyl','Avq','Sen','Okt','Noy','Dek'];
+const azMoney = n => { n = +n || 0; const [a, b] = Math.abs(n).toFixed(2).split('.'); return (n < 0 ? '-' : '') + a.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + b; };
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fK = v => v === 0 ? '0' : Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'K' : String(Math.round(v));
+const lastMonths = k => { const d = new Date(); return Array.from({length:k}, (_, i) => MS[new Date(d.getFullYear(), d.getMonth() - (k - 1 - i), 1).getMonth()]); };
+let gid = 0;
+
+// Sətir (line) və sütun (bar) qrafiki: kitabxanasız SVG
+function chartSvg(type, vals, months, o = {}) {
+  vals = (vals || []).map(Number); const n = vals.length; if (!n) return '';
+  const W = 300, H = 150, L = 46, R = 10, T = 14, B = 22, pw = W - L - R, ph = H - T - B, id = 'g' + (++gid);
+  let lo = o.min != null ? o.min : Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  if (type === 'bar') { const m = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -m; hi = m; }
+  if (hi === lo) hi = lo + 1;
+  const tk = type === 'bar' ? 5 : (lo < 0 ? 5 : 3);
+  const y = v => T + (hi - v) / (hi - lo) * ph;
+  const x = i => type === 'bar' ? L + (i + .5) * pw / n : L + (n > 1 ? i * pw / (n - 1) : pw / 2);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" style="display:block"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
+  for (let i = 0; i < tk; i++) {
+    const v = lo + (hi - lo) * i / (tk - 1), yy = y(v).toFixed(1);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)"/><text x="' + (L - 5) + '" y="' + (+yy + 3) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + fK(v) + '</text>';
+  }
+  if (lo < 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="var(--muted)" stroke-opacity=".6"/>';
+  (months || []).slice(-n).forEach((m, i) => { s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="var(--muted)">' + esc(m) + '</text>'; });
+  const last = vals[n - 1];
+  if (type === 'bar') {
+    const bw = pw / n * .55;
+    vals.forEach((v, i) => {
+      const y0 = y(0), yv = y(v);
+      s += '<rect x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + Math.min(y0, yv).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yv)).toFixed(1) + '" rx="3" fill="' + (v < 0 ? '#dc2626' : '#22c55e') + '"/>';
+    });
+    if (last) s += '<text x="' + x(n - 1).toFixed(1) + '" y="' + (last < 0 ? y(last) + 12 : y(last) - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (last < 0 ? '#dc2626' : '#16a34a') + '">' + fK(last) + '</text>';
+  } else {
+    const pts = vals.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1));
+    const base = y(Math.max(lo, 0)).toFixed(1);
+    s += '<path d="M' + pts.join(' L') + ' L' + x(n - 1).toFixed(1) + ',' + base + ' L' + x(0).toFixed(1) + ',' + base + ' Z" fill="url(#' + id + ')"/>';
+    s += '<path d="M' + pts.join(' L') + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    vals.forEach((v, i) => { s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (i === n - 1 ? 4.5 : 3) + '" fill="' + (i === n - 1 ? 'currentColor' : 'var(--card)') + '" stroke="currentColor" stroke-width="2"/>'; });
+    if (last) s += '<text x="' + (x(n - 1) - 4).toFixed(1) + '" y="' + (y(last) - 9).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="currentColor">' + fK(last) + '</text>';
+  }
+  return s + '</svg>';
+}
+/*PURE-END*/
+
+// Demo məlumatlar (ekran görüntüsündəki dəyərlər)
+const DASH_DEMO = {
+  company:'MEC DESIGN', user:{name:'inteko_00', role:'Manager'},
+  alerts:{expiringContracts:0, incomingPending:11, outgoingPending:1, drafts:0, unitMissing:327},
+  cash:{balance:0, incoming:0, outgoing:0, series:[624900,312000,46000,444000,190000,-287700], lastDocDate:null},
+  debtors:{total:4365504.71, principal:3699580.26, vat:665924.45, yv:0, series:[624900,312500,47000,445000,190000,78600], lastDocDate:'2026-11-24'},
+  creditors:{total:1105259.21, principal:948252.40, vat:156991.70, yv:15.11, series:[0,0,0,0,-12000,366200], lastDocDate:'2026-11-27'},
+  profit:{income:78567.02, expense:366232.15, series:[624900,300000,25000,440000,190000,-287700], period:'Noy 2026'}
+};
+
+// API-nin JSON-u fərqlidirsə, yalnız bu funksiyanı öz formatınıza uyğunlaşdırın
+function mapDashboard(r) {
+  const p = r.profit || {}, inc = +p.income || 0, exp = +p.expense || 0, tot = p.total != null ? +p.total : inc - exp;
+  return {...r, profit:{...p, income:inc, expense:exp, total:tot, percent:p.percent != null ? +p.percent : (inc ? tot / inc * 100 : null)}, months:r.months || lastMonths(6)};
+}
+
+function metric(o) {
+  const cb = h('div', {class:'ch', style:o.cc ? 'color:' + o.cc : null}); cb.innerHTML = o.svg;
+  const azn = x => h('b', {}, x, ' ', h('small', {}, 'AZN'));
+  return h('section', {class:'m', style:'--ac:' + o.ac},
+    h('div', {class:'mh'}, h('div', {class:'mc'}, o.icon), h('div', {class:'mt'}, o.title), o.badge),
+    h('div', {class:'mv', style:o.vcolor ? 'color:' + o.vcolor : null}, o.value, ' ', h('small', {}, 'AZN')),
+    o.rows.map(([k, val]) => h('div', {class:'mr'}, h('span', {}, k), azn(val))),
+    cb, h('div', {class:'mf'}, h('span', {}, '📅 ' + o.foot[0]), h('b', {}, o.foot[1])));
+}
+
+async function buildDashboard(tab = 'acc') {
+  const v = $('view'); v.replaceChildren(h('div', {class:'center'}, 'Yüklənir…'));
+  let d;
+  try { d = mapDashboard(await api(CONFIG.dashboardPath)); }
+  catch (e) { v.replaceChildren(h('div', {class:'center'}, e.message, h('button', {class:'demo', onclick:() => buildDashboard(tab)}, 'Yenidən yoxla'))); return; }
+  ME = {name:d.user && d.user.name, role:d.user && d.user.role, company:d.company};
+  const al = d.alerts || {}, cash = d.cash || {}, de = d.debtors || {}, cr = d.creditors || {}, pr = d.profit, mo = d.months;
+  const top = h('div', {class:'dtop'},
+    h('div', {class:'co'}, h('div', {class:'av', style:'background:var(--brand)'}, (d.company || '?')[0]), h('div', {}, h('small', {}, 'ŞİRKƏT'), h('b', {}, d.company || '—'))),
+    h('div', {class:'seg2'}, h('button', {class:tab === 'acc' ? 'on' : '', onclick:() => buildDashboard('acc')}, 'Mühasibat'),
+      h('button', {class:tab === 'hr' ? 'on' : '', onclick:() => buildDashboard('hr')}, 'Kadr')));
+  if (tab === 'hr') { v.replaceChildren(top, soon('Kadr')); return; }
+  const openSent = () => { S.status = 'Təsdiq gözləyir'; S.page = 1; S.q = ''; open('Göndərilən qaimələr'); };
+  const A = [
+    ['expiringContracts', n => n + ' müqavilənin müddəti bitir', 'Növbəti 30 gün ərzində uzadılmalıdır', '📄', '#22a559', 'warn'],
+    ['incomingPending', n => n + ' gələn qaimə təsdiq gözləyir', 'Alış sənədləri · təsdiq edilməyib', '📥', '#2f6df0', 'info'],
+    ['outgoingPending', n => n + ' göndərilən qaimə təsdiq gözləyir', 'Satış sənədləri · təsdiq edilməyib', '📤', '#2f6df0', 'info'],
+    ['drafts', n => n + ' qaimə qaralamadadır', 'Gələn və göndərilən qaimələr · tamamlanmayıb', '✏️', '#22a559', 'warn'],
+    ['unitMissing', n => n + ' mal ölçü vahidinə bağlanmayıb', 'Qaimə malları · ölçü vahidi seçilməyib', '🏷', '#e8870f', 'warn']];
+  const cards = A.map(([k, t, sub, ic, col, bc]) => { const n = +al[k] || 0;
+    return h('div', {class:'al', ...(k === 'outgoingPending' ? {onclick:openSent} : {})}, h('div', {class:'ai', style:'background:' + col}, ic),
+      h('div', {class:'at'}, h('b', {}, t(n)), h('small', {}, sub)), h('span', {class:'bd ' + (n ? bc : 'ok')}, n)); });
+  const bal = +cash.balance || 0;
+  cards.push(h('div', {class:'al'}, h('div', {class:'ai', style:'background:#22a559'}, '💳'),
+    h('div', {class:'at'}, h('b', {}, bal >= 0 ? 'Nağd və bank qalığı müsbətdir' : 'Nağd və bank qalığı mənfidir'), h('small', {}, azMoney(bal) + ' AZN · bank və kassa əməliyyatları')),
+    h('span', {class:'bd ' + (bal >= 0 ? 'ok' : 'bad')}, bal >= 0 ? '✓' : '!')));
+  const topics = A.filter(([k]) => +al[k] > 0).length, neg = pr.total < 0, dt = x => x ? fmtDate(x) : '-';
+  v.replaceChildren(top,
+    h('div', {class:'dhead'}, h('h2', {}, 'Ümumi Maliyyə Göstəriciləri'), h('button', {class:'ib', 'aria-label':'Yenilə', onclick:() => buildDashboard()}, '⟳')),
+    h('section', {class:'att'}, h('div', {class:'ah'}, h('div', {class:'ai', style:'background:#f59e0b'}, '⚠️'), h('b', {}, 'Diqqət tələb edir'), h('span', {class:'chip'}, topics + ' mövzu')), cards),
+    metric({ac:'#2f6df0', icon:'💳', title:'Nağd və Bank Balansı', value:azMoney(cash.balance), rows:[['Gələn məbləğ', azMoney(cash.incoming)], ['Çıxan məbləğ', azMoney(cash.outgoing)]],
+      svg:chartSvg('line', cash.series, mo), foot:['Son sənəd tarixi', dt(cash.lastDocDate)]}),
+    metric({ac:'#22a559', cc:'#2f6df0', icon:'⬇️', title:'Debitor Borcları', value:azMoney(de.total), rows:[['Əsas qalıq məbləği', azMoney(de.principal)], ['ƏDV qalıq məbləği', azMoney(de.vat)], ['YV qalıq məbləği', azMoney(de.yv)]],
+      svg:chartSvg('line', de.series, mo), foot:['Son sənəd tarixi', dt(de.lastDocDate)]}),
+    metric({ac:'#e8870f', icon:'⬆️', title:'Kreditor Borcları', value:azMoney(cr.total), rows:[['Əsas qalıq məbləği', azMoney(cr.principal)], ['ƏDV qalıq məbləği', azMoney(cr.vat)], ['YV qalıq məbləği', azMoney(cr.yv)]],
+      svg:chartSvg('line', cr.series, mo, {min:0}), foot:['Son sənəd tarixi', dt(cr.lastDocDate)]}),
+    metric({ac:neg ? '#dc2626' : '#22a559', icon:'📈', title:'Cari Mənfəət / Zərər', vcolor:neg ? '#dc2626' : '#15803d', value:azMoney(pr.total),
+      badge:pr.percent != null && h('span', {class:'pct ' + (pr.percent < 0 ? 'neg' : 'pos')}, (pr.percent < 0 ? '↓ ' : '↑ +') + pr.percent.toFixed(1) + '%'),
+      rows:[['Gəlir (satış)', azMoney(pr.income)], ['Xərc (alış)', azMoney(pr.expense)]],
+      svg:chartSvg('bar', pr.series, mo), foot:['Dövr', pr.period || (MS[new Date().getMonth()] + ' ' + new Date().getFullYear())]}));
+}
+
+function startApp() {
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  S.page = 1; S.q = ''; S.status = ''; open('İdarə paneli');
+}
+
+// ---------- Hadisələr ----------
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.onclick = cycleTheme);
+$('eye').onclick = () => { const p = $('p'); p.type = p.type === 'password' ? 'text' : 'password'; };
+$('loginBtn').onclick = login;
+$('p').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('demoBtn').onclick = () => { demo = true; store.set('demo', '1'); startApp(); };
+$('menuBtn').onclick = openDrawer; $('ov').onclick = closeDrawer;
+$('regLink').href = CONFIG.baseUrl + '/Register';
+$('fgtLink').href = CONFIG.baseUrl + '/forgotPassword';
+
+applyTheme();
+if (token || demo) startApp(); else $('login').classList.remove('hidden');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
